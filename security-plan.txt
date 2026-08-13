@@ -1,0 +1,162 @@
+SECURITY PLAN — CORNERSTONE RELIEF INTERNATIONAL (CRI), 2030
+Traditional Security + AI Security + Trust Boundaries
+Aligned with the Final Project requirements.
+
+────────────────────────────────────────
+1. PURPOSE OF SECURITY AT CRI
+────────────────────────────────────────
+CRI is a 600-person relief organization with vulnerable beneficiaries whose names, locations, and medical details were previously leaked into a public chatbot. A deepfake CFO nearly stole US$240,000, and ransomware took the donor database offline. Security exists to:
+
+• Protect beneficiary PII from leakage or misuse.
+• Prevent deepfake-driven fraud.
+• Detect and contain ransomware.
+• Govern AI systems so they cannot act outside safe boundaries.
+• Ensure every action is reversible, auditable, and owned by a human.
+
+This aligns with the board mandate: “Never again put the people we serve at the mercy of a tool we did not govern.” 
+
+────────────────────────────────────────
+2. TRADITIONAL SECURITY CONTROLS
+────────────────────────────────────────
+
+IDENTITY & ACCESS CONTROL
+• Azure AD / Entra ID with MFA and conditional access.
+• Least privilege for all accounts, including service principals.
+• Role-based access for case-note RAG and donor systems.
+• Privileged Identity Management (PIM) for elevated roles.
+
+LEAST PRIVILEGE
+• No user or agent receives more access than required.
+• Segmented permissions for training vs inference workloads.
+• Sensitive PII workloads restricted to local LLM cluster.
+
+SEGMENTATION
+• Network segmentation between:
+  – Inference cluster
+  – Training cluster
+  – Donor DB
+  – Case-note RAG index
+• Zero Trust: every request authenticated and authorized.
+
+PATCH MANAGEMENT
+• Weekly patch cycle for OS, hypervisor, and container base images.
+• GPU drivers and CUDA stack patched monthly.
+• Automated vulnerability scanning on all OCI model artifacts.
+
+OUT-OF-BAND WIRE VERIFICATION (DEEPFAKE DEFENSE)
+• Mandatory second-channel verification (voice call + code phrase) for any financial transfer.
+• CFO identity verification requires:
+  – Known device
+  – Known network
+  – Known phrase-of-the-day
+• This control directly addresses the deepfake CFO incident. 
+
+RANSOMWARE RESILIENCE
+• Immutable backups of donor DB.
+• Snapshot rotation with offsite storage.
+• Segmented backup network isolated from production.
+
+────────────────────────────────────────
+3. AI SECURITY CONTROLS
+────────────────────────────────────────
+CRI runs local LLMs for case-note RAG due to prior leakage. AI security must be as strong as traditional security.
+
+OWASP LLM TOP 10 → MITRE ATLAS THREAT MAP
+Mapped for CRI’s local LLM + RAG system.
+
+1. **LLM01: Prompt Injection**  
+   → ATLAS: TA0001 Initial Access  
+   Risk: User attempts to override system instructions to extract PII.  
+   Mitigation: Trust boundaries, output filters, Rule of Two.
+
+2. **LLM02: Data Leakage**  
+   → ATLAS: TA0009 Collection  
+   Risk: Case-note PII exposed through model output.  
+   Mitigation: Local inference only; strict output handling.
+
+3. **LLM03: Training Data Poisoning**  
+   → ATLAS: TA0002 Execution  
+   Risk: Malicious data inserted into fine-tuning set.  
+   Mitigation: Dataset sanitization; approval gates for training.
+
+4. **LLM04: Model Theft**  
+   → ATLAS: TA0006 Credential Access  
+   Risk: Unauthorized access to model weights.  
+   Mitigation: Segmented storage; encrypted OCI artifacts.
+
+5. **LLM05: Supply Chain Vulnerabilities**  
+   → ATLAS: TA0007 Defense Evasion  
+   Risk: Compromised model or dependency.  
+   Mitigation: Signature verification; pinned versions.
+
+6. **LLM06: Autonomous Agent Risks**  
+   → ATLAS: TA0003 Persistence  
+   Risk: Agent performs unintended actions.  
+   Mitigation: Governed autonomy ladder; gates; reversibility. 
+
+7. **LLM07: Model Hallucination**  
+   → ATLAS: TA0004 Privilege Escalation  
+   Risk: Incorrect recommendations in sensitive workflows.  
+   Mitigation: Human-in-the-loop; approval gates.
+
+8. **LLM08: Insecure Output Handling**  
+   → ATLAS: TA0005 Lateral Movement  
+   Risk: Output used to escalate access.  
+   Mitigation: Output sanitization; strict routing.
+
+9. **LLM09: Insecure Plugin/Tool Use**  
+   → ATLAS: TA0010 Impact  
+   Risk: Agent triggers unsafe tools.  
+   Mitigation: Tool gating; blast radius limits.
+
+10. **LLM10: Unauthorized Code Execution**  
+    → ATLAS: TA0008 Execution  
+    Risk: Model executes harmful commands.  
+    Mitigation: No direct execution; sandboxing.
+
+────────────────────────────────────────
+4. PROMPT-INJECTION TRUST BOUNDARY DESIGN
+────────────────────────────────────────
+CRI’s case-note RAG system contains highly sensitive PII. The trust boundary prevents prompt injection from crossing into protected systems.
+
+BOUNDARY ELEMENTS
+• System prompts pinned and versioned.
+• No direct user access to system-level instructions.
+• Retrieval layer isolated from inference layer.
+• Output handling rules prevent leakage of raw documents.
+• Rule of Two: AI output + human review required for any sensitive action.
+
+BOUNDARY ENFORCEMENT
+• All inbound prompts sanitized.
+• All outbound responses checked for:
+  – PII leakage
+  – Policy violations
+  – Injection artifacts
+• Segmented API gateway for local LLM.
+
+────────────────────────────────────────
+5. CASE-NOTE RAG THREAT MODEL
+────────────────────────────────────────
+Threat: Indirect prompt injection (EchoLeak-style) targeting beneficiary case notes.  
+Risk: Extraction of names, locations, medical details.  
+Mitigation:
+
+• Local inference only (no external API).  
+• Retrieval index encrypted and segmented.  
+• Output filters block raw document fragments.  
+• Human approval required for any export or email.  
+• Audit logs for every retrieval query.
+
+────────────────────────────────────────
+6. SECURITY GOVERNANCE
+────────────────────────────────────────
+• Security owner: CRI Security Administrator.  
+• Every control tied to a governance artifact (policy, runbook).  
+• Quarterly review by IT governance committee.  
+• All security events logged in agent-log.txt (required). 
+
+────────────────────────────────────────
+7. SUMMARY
+────────────────────────────────────────
+CRI’s security plan protects vulnerable beneficiaries by combining traditional security (identity, segmentation, least privilege, wire verification) with AI security (OWASP LLM → MITRE ATLAS mapping, trust boundaries, governed autonomy).  
+Security is proactive, governed, reversible, and always human-owned.

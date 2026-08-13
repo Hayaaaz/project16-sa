@@ -1,0 +1,105 @@
+AI STRATEGY — CORNERSTONE RELIEF INTERNATIONAL (CRI), 2030
+Written for a nine-person IT team operating a global relief organization.
+
+────────────────────────────────────────
+1. TOOL THREAD — WHAT CRI USES AI FOR
+────────────────────────────────────────
+CRI uses AI to extend the capacity of a small IT team across four continents while protecting vulnerable beneficiaries whose data must never leak again. AI is used for:
+
+• Case-note summarization and retrieval (RAG)  
+• Donor insights and reporting  
+• Field operations support (translation, document drafting, logistics summaries)  
+• IT automation (ticket triage, log analysis, anomaly detection)  
+• Governance and monitoring (policy enforcement, audit trail generation)  
+
+These uses directly respond to CRI’s real incidents:  
+– A deepfake CFO scam (US$240k almost lost)  
+– A ransomware scare taking donor DB offline  
+– A staffer leaking three years of beneficiary case notes into a public chatbot  
+The strategy ensures AI increases capacity without repeating these failures.
+
+────────────────────────────────────────
+2. WORKLOAD THREAD — WHAT AI WORKLOADS CRI RUNS
+────────────────────────────────────────
+CRI runs two categories of workloads:
+
+A. Local workloads (sensitive, PII-bearing)
+• Case-note RAG (beneficiary names, locations, medical details)  
+• Internal document summarization  
+• Identity-governed automation tasks  
+• Log analysis and anomaly detection  
+
+These MUST run locally due to the prior PII leakage incident and the board’s mandate to “never again put the people we serve at the mercy of a tool we did not govern.” 
+
+B. Cloud/API workloads (non-sensitive)
+• Translation  
+• Drafting donor communications  
+• General productivity tasks  
+• Non-PII analytics  
+
+These workloads do not contain sensitive data and can safely use API-based models.
+
+────────────────────────────────────────
+3. MODEL-TIER CHOICES — RIGHT MODEL FOR THE JOB
+────────────────────────────────────────
+CRI uses a tiered model strategy:
+
+Tier 1 — Small models (local)
+• Used for automation, log analysis, anomaly detection, and structured tasks.
+• Fast, cheap, predictable, and easy to govern.
+• Ideal for agentic workflows where reversibility and blast radius matter.
+
+Tier 2 — Mid-tier models (local)
+• Used for case-note RAG and beneficiary data.
+• Balanced performance and cost.
+• Keeps PII inside CRI’s trust boundary.
+
+Tier 3 — Large models (API)
+• Used for translation, donor messaging, and creativity tasks.
+• No sensitive data involved.
+• CRI benefits from high-quality output without hosting cost.
+
+This tiering ensures CRI does not overspend on large models where small models suffice, and does not expose PII to external APIs.
+
+────────────────────────────────────────
+4. BUILD VS BUY VS SELF-HOST — DEFENDED POSITION
+────────────────────────────────────────
+CRI adopts a hybrid stance:
+
+A. Self-host (local inference)
+• Required for case-note RAG and any workload containing beneficiary PII.
+• Prevents leakage like the prior incident.
+• Enables trust boundaries, segmentation, and governance gates.
+• Supports rollback, version pinning, and disaster recovery.
+
+B. Buy (API-based large models)
+• Used for non-sensitive workloads where quality matters more than residency.
+• Avoids GPU cost for tasks that do not require local hosting.
+• Allows CRI’s nine-person team to stay focused on core operations.
+
+C. Build (light training only)
+• CRI does not train large models.
+• CRI performs fine-tuning and embedding generation only.
+• This satisfies the “no blank cells” requirement in the training lane while staying realistic for a small team.
+
+This stance is defensible because it aligns with CRI’s constraints:  
+– small IT team  
+– global footprint  
+– high-risk PII  
+– limited GPU budget  
+– board mandate for safety and governance
+
+────────────────────────────────────────
+5. STRATEGIC PRINCIPLES
+────────────────────────────────────────
+• Safety before scale — CRI protects beneficiaries first, automates second.  
+• Governed autonomy — every agentic action is gated, reversible, and audited.  
+• Residency for PII — sensitive workloads never leave CRI’s environment.  
+• Standards over brands — architecture built on OTel, OCI artifacts, MCP, not vendor lock-in.  
+• Judgment stays human — AI proposes; humans decide. 
+
+────────────────────────────────────────
+6. SUMMARY
+────────────────────────────────────────
+CRI’s AI strategy uses AI to multiply the capacity of a nine-person team while ensuring that vulnerable people’s data is never exposed again. Local models handle sensitive workloads; API models handle non-sensitive tasks. The strategy is governed, defensible, and aligned with CRI’s mission and constraints.
+

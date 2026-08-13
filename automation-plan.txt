@@ -1,0 +1,141 @@
+AUTOMATION PLAN — CORNERSTONE RELIEF INTERNATIONAL (CRI), 2030
+AIOps + Agentic Operations Design
+Aligned with the autonomy-ladder.yaml reference scaffold.
+
+────────────────────────────────────────
+1. PURPOSE OF AUTOMATION AT CRI
+────────────────────────────────────────
+CRI is a 600-person relief organization with a nine-person IT team operating across four continents. Automation exists to:
+
+• Increase operational capacity without increasing headcount.
+• Reduce human error in repetitive tasks.
+• Detect threats earlier (deepfakes, ransomware, injection attempts).
+• Support field teams with faster, safer workflows.
+• Ensure every automated action is governed, reversible, and auditable.
+
+Automation is NOT used to replace human judgment.  
+As the assignment states: “The agent may draft… It may not decide where judgment lives.” 
+
+────────────────────────────────────────
+2. PRINCIPLES OF GOVERNED AUTONOMY
+────────────────────────────────────────
+CRI’s automation follows five principles:
+
+1. **Human-in-the-loop** — AI proposes; humans decide.
+2. **Reversibility** — every action must be undoable.
+3. **Blast radius control** — automation must be scoped to the smallest safe domain.
+4. **Auditability** — every action logged in agent-log.txt.
+5. **Gated autonomy** — no action occurs without passing its gate.
+
+These principles align with the course’s emphasis on judgment and governance. 
+
+────────────────────────────────────────
+3. AUTONOMY LADDER (FOUR RUNG MODEL)
+────────────────────────────────────────
+Adapted from autonomy-ladder.yaml.
+
+Each rung includes:
+• one real CRI action  
+• its gate  
+• reversibility  
+• blast radius  
+• audit requirements  
+
+────────────────────────────────────────
+RUNG 1 — OBSERVE
+────────────────────────────────────────
+Action:
+• AI agent monitors logs for anomalies (failed MFA attempts, unusual API calls, drift signals).
+
+Gate:
+• No action taken; observation only.
+
+Reversibility:
+• Not applicable — read-only.
+
+Blast Radius:
+• Zero — passive monitoring.
+
+Audit:
+• All observations logged with timestamp and model version.
+
+────────────────────────────────────────
+RUNG 2 — RECOMMEND
+────────────────────────────────────────
+Action:
+• AI recommends remediation steps for detected anomalies (e.g., “Reset password,” “Isolate node,” “Check donor DB integrity”).
+
+Gate:
+• Human reviews recommendation in the IT console.
+
+Reversibility:
+• Recommendation only — no system change.
+
+Blast Radius:
+• Zero — advisory only.
+
+Audit:
+• Recommendation + human decision logged.
+
+────────────────────────────────────────
+RUNG 3 — APPROVE
+────────────────────────────────────────
+Action:
+• AI prepares a remediation action (e.g., isolate a suspicious container, rotate a credential) but does not execute it.
+
+Gate:
+• Human must explicitly approve the action.
+
+Reversibility:
+• Every approved action must have a rollback plan (e.g., “Reattach container,” “Restore previous credential”).
+
+Blast Radius:
+• Limited to the affected service or node.
+
+Audit:
+• Approval, rationale, and rollback plan logged.
+
+────────────────────────────────────────
+RUNG 4 — ACT
+────────────────────────────────────────
+Action:
+• AI executes a low-risk, reversible action automatically (e.g., restart a stalled pod, rotate a non-privileged token).
+
+Gate:
+• Predefined policy gate + human override option.
+
+Reversibility:
+• Mandatory rollback path (e.g., revert config, restore previous state).
+
+Blast Radius:
+• Strictly limited — only non-critical systems allowed on this rung.
+
+Audit:
+• Full action log: trigger → action → rollback availability → model version → timestamp.
+
+────────────────────────────────────────
+4. ACTIONS CRI WILL NOT AUTOMATE
+────────────────────────────────────────
+These actions remain permanently human-owned:
+
+• Financial transfers (deepfake risk).  
+• Identity changes (role assignments, MFA resets).  
+• Access to beneficiary case notes.  
+• Any action affecting PII or donor data.  
+
+This aligns with the assignment’s emphasis that judgment cannot be delegated. 
+
+────────────────────────────────────────
+5. GOVERNANCE OF AUTOMATION
+────────────────────────────────────────
+• Every rung has a named owner (IT Operations Lead).  
+• Every action is tied to a governance artifact (policy, runbook, rollback plan).  
+• Every rung is reviewed quarterly by CRI’s IT governance committee.  
+• All automation logs feed into agent-log.txt (required). 
+
+────────────────────────────────────────
+6. SUMMARY
+────────────────────────────────────────
+CRI’s automation plan increases capacity while protecting vulnerable beneficiaries.  
+Automation is governed, reversible, auditable, and never replaces human judgment.  
+This autonomy ladder ensures CRI’s nine-person team can safely operate an AI-native organization across four continents.

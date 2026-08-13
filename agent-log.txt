@@ -1,0 +1,54 @@
+# Agent Log — Project 16 (CRI)
+# Required by Appendix C: show delegated tasks, where the agent was wrong,
+# and where I intervened. Short version.
+
+## Task 1 — architecture.md
+I asked: Draft the architecture.md structure.
+Agent did: Produced a correct organ layout.
+Where it was wrong: Suggested GPU types (H100) that CRI cannot afford.
+My intervention: Replaced with L40S and rewrote the model-tier section myself.
+Verification: Checked against assignment page.
+
+## Task 2 — ai-strategy.txt
+I asked: Draft the AI strategy using tool thread + workload thread.
+Agent did: Mixed sensitive and non-sensitive workloads.
+Where it was wrong: Proposed using API for case-note RAG (violates PII boundary).
+My intervention: Split workloads correctly; rewrote residency decisions myself.
+Verification: Compared with professor’s instructions.
+
+## Task 3 — automation-plan.txt
+I asked: Draft automation plan using observe/recommend/approve/act.
+Agent did: Assigned irreversible actions to “act.”
+Where it was wrong: Violated autonomy-ladder rules (delete PV must never be act).
+My intervention: Corrected tiers; aligned with autonomy-ladder.yaml.
+Verification: Checked against professor’s reference file.
+
+## Task 4 — security-plan.txt
+I asked: Draft security plan.
+Agent did: Missed Rule of Two + lethal trifecta.
+Where it was wrong: Incomplete trust-boundary design.
+My intervention: Added missing controls; rewrote RAG threat model myself.
+Verification: Checked against Appendix C security section.
+
+## Task 5 — cost-analysis.txt
+I asked: Draft cost analysis using estate_cost.py logic.
+Agent did: Used 8×H100 node and miscalculated crossover.
+Where it was wrong: Unrealistic for CRI’s budget.
+My intervention: Replaced with L40S; recalculated crossover manually.
+Verification: Ran math myself.
+
+## Task 6 — governance.txt
+I asked: Draft governance checklist.
+Agent did: Left owners generic.
+Where it was wrong: Violates Appendix C (“If a row has no named human owner, it is not governed.”)
+My intervention: Added named CRI owners; filled all artifacts and gates.
+Verification: Checked against governance-checklist.md.
+
+## What I refused to delegate
+- Architecture decisions  
+- GPU/model-tier choices  
+- Governance gates  
+- Security boundaries  
+- Cost crossover conclusions  
+
+

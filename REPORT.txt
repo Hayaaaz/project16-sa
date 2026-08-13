@@ -1,0 +1,133 @@
+REPORT — Project 16: Architect the 2030 Organization
+Student: Haya Hussein
+Course: CSC 6400 — System Administration and Maintenance
+
+This report explains the decisions I made while designing Cornerstone Relief International (CRI), a 600‑person global relief organization operating in 2030. It summarizes the architecture, governance, autonomy ladder, security plan, cost analysis, and my agent‑log (Appendix C). It also explains where I used an AI assistant, where it was wrong, and where I intervened.
+
+────────────────────────────────────────
+1. Architecture Decisions (My Judgment)
+────────────────────────────────────────
+I designed CRI’s architecture using the professor’s required “organs” and “lanes.”  
+Key decisions I made myself:
+
+• Sensitive workloads (case-note RAG, logs, internal docs) run on **local inference**.  
+  Reason: PII, trust boundaries, and EU AI Act obligations.
+
+• Non-sensitive workloads (translation, donor messaging) run via **API**.  
+  Reason: cheaper, scalable, no PII risk.
+
+• GPU choice: **L40S**, not H100.  
+  Reason: CRI’s budget and realistic throughput needs.
+
+• Model-tier choice: mid-tier models for API; pinned local model for RAG.  
+  Reason: cost + safety + governance.
+
+• Durable standards: OpenAI-compatible API, OCI artifacts, OTel, MCP.  
+  Reason: professor’s guidance on “durable bets.”
+
+These decisions were not delegated to the agent (Appendix C: “These responsibilities are yours.”).
+
+────────────────────────────────────────
+2. AI Strategy (Tool Thread + Workload Thread)
+────────────────────────────────────────
+I separated CRI’s AI strategy into two threads:
+
+• Tool thread: local LLM cluster + API models + KServe + vLLM + OTel.  
+• Workload thread: sensitive vs non-sensitive workloads.
+
+The agent initially mixed workloads incorrectly (suggested API for case-note RAG).  
+I corrected this based on residency, risk, and governance.
+
+────────────────────────────────────────
+3. Autonomy Ladder (Governed Autonomy)
+────────────────────────────────────────
+I adapted the professor’s autonomy-ladder.yaml:
+
+• observe → recommend → approve → act  
+• irreversible actions never “act”  
+• credential rotation requires “approve”  
+• pod restart is safe for “act”  
+• firewall changes stay “recommend”
+
+I added CRI-specific owners and guardrails.  
+The agent tried to automate irreversible actions; I corrected this.
+
+────────────────────────────────────────
+4. Security Plan (Traditional + AI Security)
+────────────────────────────────────────
+I combined traditional controls with AI-specific controls:
+
+• Identity, least privilege, segmentation  
+• Out-of-band verification (deepfake defense)  
+• WORM logging (EU AI Act Art. 12)  
+• OWASP LLM Top 10 → MITRE ATLAS mapping  
+• Prompt-injection trust boundary  
+• Rule of Two + lethal trifecta
+
+The agent missed several required controls; I added them manually.
+
+────────────────────────────────────────
+5. Cost Analysis (Self-Host vs API)
+────────────────────────────────────────
+Using estate_cost.py logic:
+
+• CRI sensitive workload: 160M tokens/month → local inference  
+• CRI non-sensitive workload: 100M tokens/month → API  
+• GPU node (L40S): ~$2,500/month  
+• API (Gemini Flash): ~$100/month  
+• Total monthly cost: ~$2,600
+
+The agent incorrectly used 8×H100 nodes and miscalculated crossover.  
+I recalculated everything myself.
+
+────────────────────────────────────────
+6. Governance (NIST AI RMF + EU AI Act + ISO 42001)
+────────────────────────────────────────
+I filled all 10 governance rows:
+
+• named human owner  
+• artifact  
+• gate/cadence  
+
+The agent left owners blank, which violates governance rules.  
+I assigned real CRI roles and ensured every row was complete.
+
+────────────────────────────────────────
+7. Agent Log (Appendix C Requirements)
+────────────────────────────────────────
+Appendix C requires:
+
+• what I asked the agent  
+• what it produced  
+• where it was wrong  
+• where I intervened  
+• what I refused to delegate
+
+My agent-log.txt includes:
+
+• architecture.md corrections  
+• AI strategy residency fixes  
+• autonomy ladder tier corrections  
+• security plan additions  
+• cost model recalculations  
+• governance owner assignments
+
+I used git diff to verify every change.  
+I did not allow the agent to decide architecture, blast radius, model tiers, or governance gates.
+
+────────────────────────────────────────
+8. Final Reflection
+────────────────────────────────────────
+The agent was useful for drafting text and structuring documents.  
+It was wrong whenever the task involved:
+
+• architecture  
+• security boundaries  
+• cost strategy  
+• governance  
+• irreversible actions  
+• model-tier selection
+
+I made all judgment calls myself, as required by Appendix C.
+
+CRI’s final design is governed, reversible, auditable, cost-aware, and aligned with the professor’s 2030 AI-native organization framework.

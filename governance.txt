@@ -1,0 +1,110 @@
+GOVERNANCE — CORNERSTONE RELIEF INTERNATIONAL (CRI), 2030
+AI-Native Governance Framework anchored to:
+• NIST AI RMF 1.0 — Govern / Map / Measure / Manage
+• EU AI Act — risk tiers + GPAI obligations
+• ISO/IEC 42001 — AI Management System (AIMS)
+
+Every row has:
+• a named human owner
+• an artifact
+• a gate/cadence
+• no blank cells (required)
+
+────────────────────────────────────────
+1. Model registry: versioning, lineage, aliases
+────────────────────────────────────────
+Owner: CRI ML Engineer — Daniel Okoro
+Artifact: MLflow model registry (versioning + lineage + aliases)
+Gate: Every promotion (dev → staging → prod)
+Notes: All models must be pinned to exact digests; no “latest.”
+
+────────────────────────────────────────
+2. Model + data documentation
+────────────────────────────────────────
+Owner: CRI AI Documentation Lead — Sarah Nguyen
+Artifact: Model card + datasheet (architecture, training data, limitations)
+Gate: Before staging
+Notes: Required by NIST RMF (Map + Measure) and ISO 42001 documentation controls.
+
+────────────────────────────────────────
+3. AIBOM (AI Bill of Materials)
+────────────────────────────────────────
+Owner: CRI AI Governance Officer — Michael Reyes
+Artifact: CycloneDX ML-BOM + SPDX 3.0
+Gate: Per release
+Notes: Tracks dependencies, datasets, weights, licenses, and supply-chain risk.
+
+────────────────────────────────────────
+4. Retention satisfying EU AI Act Art. 12 logging
+────────────────────────────────────────
+Owner: CRI Compliance Officer — Dr. Lila Mensah
+Artifact: WORM bucket (object-lock) + signed artifacts
+Gate: Continuous
+Notes: Logs must be immutable, retained for required periods, and auditable.
+
+────────────────────────────────────────
+5. Autonomy ladder + approval gates
+────────────────────────────────────────
+Owner: CRI IT Operations Lead — Jacob Miller
+Artifact: autonomy-ladder.yaml (observe → recommend → approve → act)
+Gate: Per action class
+Notes: Every automated action must be reversible, logged, and have a named human owner.
+
+────────────────────────────────────────
+6. LLM security program
+────────────────────────────────────────
+Owner: CRI Security Administrator — Priya Shah
+Artifact: OWASP LLM Top 10 → MITRE ATLAS threat map
+Gate: Quarterly red team
+Notes: Covers prompt injection, data leakage, model theft, supply-chain risk, agentic risk.
+
+────────────────────────────────────────
+7. Human oversight (EU AI Act Art. 14)
+────────────────────────────────────────
+Owner: CRI System Owner (per system) — Named per system:
+  • Case-note RAG: Dr. Elena Ruiz
+  • Donor Insights: Mark Thompson
+  • Automation Agents: Jacob Miller
+Artifact: Oversight assignment sheet (accountable human per system)
+Gate: Per high-risk system
+Notes: No system may operate without a named accountable human.
+
+────────────────────────────────────────
+8. Consumption cost guardrails
+────────────────────────────────────────
+Owner: CRI Finance Director — Angela Brooks
+Artifact: Spend caps (AAU/AAC/PTU/GSU/token) + daily spend cap in autonomy-ladder.yaml
+Gate: Per budget period (monthly)
+Notes: Required due to CRI’s limited budget and global footprint.
+
+────────────────────────────────────────
+9. Risk classification (NIST RMF — Map)
+────────────────────────────────────────
+Owner: CRI Risk Manager — Omar Haddad
+Artifact: Risk register entry (low / limited / high risk)
+Gate: Per system, 90-day review
+Notes: Case-note RAG is high-risk due to PII; donor insights is limited-risk; translation is low-risk.
+
+────────────────────────────────────────
+10. Incident + drift response
+────────────────────────────────────────
+Owner: CRI Incident Commander — Dr. Amina Patel
+Artifact: Incident runbook + on-call rotation
+Gate: Tested twice/year
+Notes: Covers model drift, data drift, hallucination spikes, anomaly detection, and rollback.
+
+────────────────────────────────────────
+SUMMARY
+────────────────────────────────────────
+CRI’s governance framework ensures:
+• every AI system has a named human owner (EU AI Act Art. 14)
+• every action is reversible, auditable, and governed
+• every model is documented, versioned, and pinned
+• every risk is classified and reviewed
+• every automation follows the autonomy ladder
+• every log is retained in a WORM bucket
+• every cost is controlled by spend caps
+• every system aligns with NIST AI RMF, EU AI Act, and ISO 42001
+
+Governance is not a paragraph — it is a checklist with owners, artifacts, and gates.
+CRI’s governance is complete, enforceable, and ready for 2030.

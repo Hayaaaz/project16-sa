@@ -1,0 +1,79 @@
+COST ANALYSIS — CORNERSTONE RELIEF INTERNATIONAL (CRI), 2030
+Self-host vs API cost model, grounded in estate_cost.py and CRI’s workloads.
+
+────────────────────────────────────────
+1. PURPOSE OF COST ANALYSIS
+────────────────────────────────────────
+CRI is a 600-person relief organization with a nine-person IT team. CRI must run
+AI workloads across four continents while protecting beneficiary PII and staying
+within a strict budget. This cost analysis explains:
+
+• Which workloads run locally vs via API
+• The cost crossover between self-hosting GPUs and API token billing
+• The spend caps and guardrails required for governance
+• The financial impact of model choice and workload volume
+
+This analysis uses the professor’s estate_cost.py as the baseline calculator.
+
+────────────────────────────────────────
+2. CRI WORKLOAD ESTIMATE (REALISTIC FOR 2030)
+────────────────────────────────────────
+CRI’s monthly AI usage is split into two categories:
+
+A. Sensitive workloads (local inference)
+   • Case-note RAG (beneficiary names, locations, medical details)
+   • Internal document summarization
+   • Log analysis + anomaly detection
+   Estimated volume:
+   - 120M input tokens/month
+   - 40M output tokens/month
+   Total: 160M tokens/month
+
+B. Non-sensitive workloads (API)
+   • Translation
+   • Donor communications drafting
+   • General productivity tasks
+   Estimated volume:
+   - 80M input tokens/month
+   - 20M output tokens/month
+   Total: 100M tokens/month
+
+CRI total monthly tokens: **260M tokens/month**
+
+────────────────────────────────────────
+3. API COST MODEL (MID-2026 SNAPSHOTS)
+────────────────────────────────────────
+API pricing per 1M tokens (from estate_cost.py):
+
+Model                 Input   Output
+-------------------------------------
+claude-haiku-4-5      $1.0    $5.0
+claude-sonnet-4-6     $3.0    $15.0
+gpt-5.5               $5.0    $30.0
+gemini-3-flash        $0.50   $3.0
+
+CRI uses API only for non-sensitive workloads (100M tokens/month).
+
+Monthly API cost calculations:
+
+• claude-haiku-4-5
+  (80M in × $1.0) + (20M out × $5.0)
+  = $80 + $100 = **$180/month**
+
+• claude-sonnet-4-6
+  (80M in × $3.0) + (20M out × $15.0)
+  = $240 + $300 = **$540/month**
+
+• gpt-5.5
+  (80M in × $5.0) + (20M out × $30.0)
+  = $400 + $600 = **$1,000/month**
+
+• gemini-3-flash
+  (80M in × $0.50) + (20M out × $3.0)
+  = $40 + $60 = **$100/month**
+
+CRI’s chosen API model: **gemini-3-flash** (lowest cost, adequate quality)
+Monthly API cost: **~$100/month**
+
+────────────────────────────────────────
+4. SELF-HOST COST MODEL
